@@ -4,9 +4,18 @@
 
 1. Fork and clone
 2. `bun install`
-3. Copy `.env.example` to `.env`, then open and fill it in
+3. Copy `.env.example` to `.env`, then open and fill it in (see [Database](#database))
 4. Apply migrations to your database: `bun run db:migrate`
 5. Start `bun run dev:local`
+
+### Database
+
+This project uses the Neon serverless driver (`@neondatabase/serverless`), so `DATABASE_URL` **must be a Neon connection string**. A local PostgreSQL instance will not work.
+
+1. Create a free project at [neon.tech](https://neon.tech).
+2. Copy its connection string into `DATABASE_URL` in `.env`.
+
+The same `DATABASE_URL` is used by `dev:local`, `db:migrate`, and `db:seed`. Use a separate Neon project for development — never point your `.env` at the production database.
 
 ## Commands
 
