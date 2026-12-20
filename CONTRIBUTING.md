@@ -19,7 +19,10 @@ bun run dev # wrangler dev (Cloudflare runtime)
 bun run db:generate
 bun run db:migrate
 bun run db:studio
+bun run db:seed -- --email you@example.com   # insert sample data for an existing user
 ```
+
+The seeder does not create users. Before running it, sign in once (with an allowlisted Google email) so your account exists in the `user` table, then pass that account's email to `--email`. The seeder is a CLI script and bypasses auth/session checks.
 
 ## Database Workflow
 
