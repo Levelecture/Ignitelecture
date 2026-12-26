@@ -16,7 +16,12 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "db:seed": "bun run --env-file=.env src/lib/database/seed.ts"
+    "db:seed": "bun run --env-file=.env src/lib/database/seed.ts",
+    "typecheck": "bun check",
+    "lint": "oxlint --fix",
+    "lint:check": "oxlint",
+    "fmt": "oxfmt src",
+    "fmt:check": "oxfmt --check src"
   },
   "dependencies": {
     "@hono/standard-validator": "^0.3.0",
@@ -31,8 +36,11 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@types/bun": "^1.5.0",
     "@types/pg": "^8.20.0",
     "drizzle-kit": "0.31.10",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "wrangler": "^4.4.0"
   }
 }

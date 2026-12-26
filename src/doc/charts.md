@@ -32,9 +32,7 @@ Assignments that already have a grade, sorted by `createdAt` asc.
 
 ```json
 {
-  "data": [
-    { "id": "clx9x8v7b6n5m4k3j2h1g0f", "title": "Tugas UTS", "grade": 88.5 }
-  ]
+  "data": [{ "id": "clx9x8v7b6n5m4k3j2h1g0f", "title": "Tugas UTS", "grade": 88.5 }]
 }
 ```
 

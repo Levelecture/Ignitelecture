@@ -1,4 +1,4 @@
-import z from "zod"
+import z from 'zod';
 
 const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
@@ -8,12 +8,12 @@ const envSchema = z.object({
   GOOGLE_CLIENT_ID: z.string().min(1),
   GOOGLE_CLIENT_SECRET: z.string().min(1),
   COOKIE_DOMAIN: z.string().optional(),
-})
+});
 
-const parsed = envSchema.safeParse(process.env)
+const parsed = envSchema.safeParse(process.env);
 
 if (!parsed.success) {
-  throw new Error(`Invalid env: ${parsed.error.message}`)
+  throw new Error(`Invalid env: ${parsed.error.message}`);
 }
 
-export const env = parsed.data
+export const env = parsed.data;

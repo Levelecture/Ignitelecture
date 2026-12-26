@@ -29,9 +29,17 @@ bun run db:generate
 bun run db:migrate
 bun run db:studio
 bun run db:seed -- --email you@example.com   # insert sample data for an existing user
+
+bun run typecheck  # bun check, no database needed
+bun run lint       # oxlint --fix
+bun run lint:check # oxlint, check only
+bun run fmt        # oxfmt src
+bun run fmt:check  # oxfmt --check src, check only
 ```
 
 The seeder does not create users. Before running it, sign in once (with an allowlisted Google email) so your account exists in the `user` table, then pass that account's email to `--email`. The seeder is a CLI script and bypasses auth/session checks.
+
+Run `bun run typecheck`, `bun run lint:check`, and `bun run fmt:check` before opening a PR. `bun run lint` and `bun run fmt` apply fixes. There are no unit tests.
 
 ## Database Workflow
 
@@ -96,7 +104,6 @@ Keep that boundary. If a controller starts importing Drizzle, the query belongs 
 - **Duplicates**: catch unique constraint violations and return `409`, not `500`.
 - **DB table names**: singular (`course`, `assignment`), following the Better Auth tables. Folders, route paths, exports, and commit scopes use plural (`courses/`, `/api/courses`).
 - **Constraints**: enum-like status fields are enforced by PostgreSQL CHECK constraints; mirror them with matching Zod enums.
-<!--- **No lint/typecheck/test scripts** are configured. Run `bunx tsc --noEmit` manually before opening a PR.-->
 
 ## Commit
 
