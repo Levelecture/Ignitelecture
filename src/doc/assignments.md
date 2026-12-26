@@ -72,13 +72,13 @@ Request Body :
 
 Query Parameters (all optional) :
 
-| Param | Value | Notes |
-|---|---|---|
-| `search` | string | searches `title` (case-insensitive) |
-| `status` | `todo` \| `in_progress` \| `done` | filter by status |
-| `priority` | `low` \| `medium` \| `high` \| `urgent` | filter by priority |
-| `courseId` | string | filter by course |
-| `order` | `asc` \| `desc` | sorts by `createdAt`, default `desc` |
+| Param      | Value                                   | Notes                                |
+| ---------- | --------------------------------------- | ------------------------------------ |
+| `search`   | string                                  | searches `title` (case-insensitive)  |
+| `status`   | `todo` \| `in_progress` \| `done`       | filter by status                     |
+| `priority` | `low` \| `medium` \| `high` \| `urgent` | filter by priority                   |
+| `courseId` | string                                  | filter by course                     |
+| `order`    | `asc` \| `desc`                         | sorts by `createdAt`, default `desc` |
 
 Example :
 

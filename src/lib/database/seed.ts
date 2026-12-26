@@ -1,46 +1,47 @@
-import { createInterface } from 'node:readline/promises'
-import { eq, sql } from 'drizzle-orm'
-import { db } from './index'
-import { assignments, courses, user as userTable } from './schema'
+import { createInterface } from 'node:readline/promises';
+import { eq, sql } from 'drizzle-orm';
+import { db } from './index';
+import { assignments, courses, user as userTable } from './schema';
 
-const emailArgIndex = process.argv.indexOf('--email')
-const email = emailArgIndex >= 0 ? process.argv[emailArgIndex + 1]?.trim().toLowerCase() : undefined
+const emailArgIndex = process.argv.indexOf('--email');
+const email =
+  emailArgIndex >= 0 ? process.argv[emailArgIndex + 1]?.trim().toLowerCase() : undefined;
 
 if (!email) {
-  console.error('Usage: bun run db:seed -- --email <email>')
-  process.exit(1)
+  console.error('Usage: bun run db:seed -- --email <email>');
+  process.exit(1);
 }
 
 const [targetUser] = await db
   .select({ id: userTable.id, email: userTable.email })
   .from(userTable)
-  .where(eq(userTable.email, email))
+  .where(eq(userTable.email, email));
 
 if (!targetUser) {
-  console.error(`No user found with email "${email}". The seeder does not create users.`)
-  process.exit(1)
+  console.error(`No user found with email "${email}". The seeder does not create users.`);
+  process.exit(1);
 }
 
 const host = (() => {
   try {
-    return new URL(process.env.DATABASE_URL ?? '').hostname || 'unknown'
+    return new URL(process.env.DATABASE_URL ?? '').hostname || 'unknown';
   } catch {
-    return 'unknown'
+    return 'unknown';
   }
-})()
+})();
 
-const rl = createInterface({ input: process.stdin, output: process.stdout })
-const answer = await rl.question(`Seed data for "${targetUser.email}" into ${host}? Type "yes": `)
-rl.close()
+const rl = createInterface({ input: process.stdin, output: process.stdout });
+const answer = await rl.question(`Seed data for "${targetUser.email}" into ${host}? Type "yes": `);
+rl.close();
 
 if (answer.trim().toLowerCase() !== 'yes') {
-  console.log('Aborted.')
-  process.exit(1)
+  console.log('Aborted.');
+  process.exit(1);
 }
 
-const userId = targetUser.id
-const courseId = 'seed_course_nanam_sawit'
-const seedCover = 'var(--course-cover-red)'
+const userId = targetUser.id;
+const courseId = 'seed_course_nanam_sawit';
+const seedCover = 'var(--course-cover-red)';
 
 const courseRows = [
   {
@@ -79,7 +80,7 @@ const courseRows = [
     semester: 3,
     cover: 'var(--course-cover-blue)',
   },
-]
+];
 
 await db
   .insert(courses)
@@ -91,7 +92,7 @@ await db
       lecturerName: sql`excluded.lecturer_name`,
       room: sql`excluded.room`,
     },
-  })
+  });
 
 const assignmentRows = [
   {
@@ -262,7 +263,7 @@ const assignmentRows = [
     submittedAt: new Date('2026-11-30T15:00:00Z'),
     grade: 88,
   },
-]
+];
 
 await db
   .insert(assignments)
@@ -281,9 +282,9 @@ await db
       submittedAt: sql`excluded.submitted_at`,
       grade: sql`excluded.grade`,
     },
-  })
+  });
 
 console.log(
   `Seeded ${courseRows.length} courses and ${assignmentRows.length} assignments for ${targetUser.email}.`,
-)
-console.log('Existing seed rows were updated in place.')
+);
+console.log('Existing seed rows were updated in place.');

@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from 'zod';
 
 export const createCourseSchema = z.object({
   code: z.string().min(1),
@@ -8,11 +8,11 @@ export const createCourseSchema = z.object({
   room: z.string().optional(),
   semester: z.number().int().positive().default(1),
   cover: z.string().optional(),
-})
+});
 
 export const updateCourseSchema = createCourseSchema
   .extend({ status: z.enum(['aktif', 'selesai', 'cuti']) })
-  .partial()
+  .partial();
 
-export type CreateCourseInput = z.infer<typeof createCourseSchema>
-export type UpdateCourseInput = z.infer<typeof updateCourseSchema>
+export type CreateCourseInput = z.infer<typeof createCourseSchema>;
+export type UpdateCourseInput = z.infer<typeof updateCourseSchema>;
