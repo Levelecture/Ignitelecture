@@ -30,9 +30,9 @@ export async function addAllowedEmail(email: string) {
 }
 
 export async function removeAllowedEmail(id: string) {
-  const [deleted] = await db
+  const deleted = await db
     .delete(allowedEmail)
     .where(eq(allowedEmail.id, id))
-    .returning()
-  return deleted
+    .returning({ id: allowedEmail.id })
+  return deleted.length > 0
 }

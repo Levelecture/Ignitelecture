@@ -16,7 +16,7 @@ app.use('*', async (c, next) => {
 
 app.get('/allowlist', async (c) => {
   const rows = await adminService.listAllowedEmails()
-  return c.json(rows)
+  return c.json({ data: rows })
 })
 
 app.post('/allowlist', sValidator('json', addAllowedEmailSchema), async (c) => {
@@ -28,7 +28,7 @@ app.post('/allowlist', sValidator('json', addAllowedEmailSchema), async (c) => {
 app.delete('/allowlist/:id', async (c) => {
   const deleted = await adminService.removeAllowedEmail(c.req.param('id'))
   if (!deleted) return c.json({ error: 'Not found' }, 404)
-  return c.json(deleted)
+  return c.json({ data: true })
 })
 
 export default app

@@ -17,13 +17,15 @@ Non-admins receive `403 Forbidden`.
 **200 OK** — sorted by `createdAt` desc.
 
 ```json
-[
-  {
-    "id": "clx1234567890",
-    "email": "someone@example.com",
-    "createdAt": "2026-09-16T16:00:00.000Z"
-  }
-]
+{
+  "data": [
+    {
+      "id": "clx1234567890",
+      "email": "someone@example.com",
+      "createdAt": "2026-09-16T16:00:00.000Z"
+    }
+  ]
+}
 ```
 
 ## Add Allowed Email
@@ -66,9 +68,7 @@ Request Body :
 
 ```json
 {
-  "id": "clx1234567890",
-  "email": "someone@example.com",
-  "createdAt": "2026-09-16T16:00:00.000Z"
+  "data": true
 }
 ```
 
