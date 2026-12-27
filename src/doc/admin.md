@@ -1,6 +1,6 @@
 # Admin API Spec
 
-Admin-only module for managing the sign-up allowlist.
+Admin-only module for managing the sign-up allowlist and users.
 
 ## Auth
 
@@ -81,3 +81,98 @@ Request Body :
 ```
 
 Note: removing an allowlist entry does not log the user out. Ban them instead to revoke access.
+
+## List Users
+
+`GET /api/admin/users`
+
+**200 OK** — sorted by `createdAt` desc.
+
+```json
+{
+  "data": [
+    {
+      "id": "usr123456",
+      "name": "Someone",
+      "email": "someone@example.com",
+      "role": "user",
+      "banned": false,
+      "banReason": null,
+      "banExpires": null,
+      "createdAt": "2026-09-16T16:00:00.000Z"
+    }
+  ]
+}
+```
+
+## Ban User
+
+`POST /api/admin/users/:id/ban`
+
+Bans the user, revokes their active sessions, and blocks future sign-in. Admins cannot ban themselves.
+
+Request Body (`reason` is optional) :
+
+```json
+{
+  "reason": "Abuse"
+}
+```
+
+**200 OK** — the updated user.
+
+```json
+{
+  "id": "usr123456",
+  "name": "Someone",
+  "email": "someone@example.com",
+  "role": "user",
+  "banned": true,
+  "banReason": "Abuse",
+  "banExpires": null,
+  "createdAt": "2026-09-16T16:00:00.000Z"
+}
+```
+
+**400 Bad Request** — trying to ban your own account
+
+```json
+{
+  "error": "Cannot ban yourself"
+}
+```
+
+**404 Not Found**
+
+```json
+{
+  "error": "Not found"
+}
+```
+
+## Unban User
+
+`POST /api/admin/users/:id/unban`
+
+**200 OK** — the updated user.
+
+```json
+{
+  "id": "usr123456",
+  "name": "Someone",
+  "email": "someone@example.com",
+  "role": "user",
+  "banned": false,
+  "banReason": null,
+  "banExpires": null,
+  "createdAt": "2026-09-16T16:00:00.000Z"
+}
+```
+
+**404 Not Found**
+
+```json
+{
+  "error": "Not found"
+}
+```

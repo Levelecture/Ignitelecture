@@ -1,6 +1,6 @@
 import { desc, eq } from 'drizzle-orm';
 import { db } from '../../lib/database';
-import { allowedEmail } from '../../lib/database/schema';
+import { allowedEmail, user as userTable } from '../../lib/database/schema';
 
 export async function isEmailAllowed(email: string) {
   const [row] = await db
@@ -35,4 +35,37 @@ export async function removeAllowedEmail(id: string) {
     .where(eq(allowedEmail.id, id))
     .returning({ id: allowedEmail.id });
   return deleted.length > 0;
+}
+
+export function listUsers() {
+  return db
+    .select({
+      id: userTable.id,
+      name: userTable.name,
+      email: userTable.email,
+      role: userTable.role,
+      banned: userTable.banned,
+      banReason: userTable.banReason,
+      banExpires: userTable.banExpires,
+      createdAt: userTable.createdAt,
+    })
+    .from(userTable)
+    .orderBy(desc(userTable.createdAt));
+}
+
+export async function getUserById(id: string) {
+  const [row] = await db
+    .select({
+      id: userTable.id,
+      name: userTable.name,
+      email: userTable.email,
+      role: userTable.role,
+      banned: userTable.banned,
+      banReason: userTable.banReason,
+      banExpires: userTable.banExpires,
+      createdAt: userTable.createdAt,
+    })
+    .from(userTable)
+    .where(eq(userTable.id, id));
+  return row;
 }
